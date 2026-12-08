@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rtnq"
+dynamic = ["version"]
+description = "Experimental time-native application framework for Python"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = []
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+
+[project.urls]
+Homepage = "https://rtnq.dev"
+Repository = "https://github.com/rtnq-dev/rtnq"
+
+[project.scripts]
+rtnq = "rtnq.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "rtnq._version.__version__"}
+
+[tool.setuptools.package-data]
+rtnq = ["studio.html"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["rtnq", "rtnq.*"]
+
+[tool.coverage.run]
+branch = true
+source = ["rtnq"]
+patch = ["subprocess"]
+parallel = true
+
+[tool.coverage.report]
+show_missing = true
+precision = 2

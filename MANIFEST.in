@@ -1,0 +1,11 @@
+# Ship only the runtime and source needed to rebuild the wheel.
+include README.md LICENSE pyproject.toml
+recursive-include src/rtnq *.py studio.html
+prune .github
+prune docs
+prune examples
+prune experiments
+prune prototypes
+prune tests
+prune tools
+global-exclude *.py[cod] *.sqlite *.sqlite3 *.sqlite-* *.sqlite3-* .env .env.*
