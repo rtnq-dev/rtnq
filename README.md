@@ -4,9 +4,9 @@
 
 RTNQ (Rethink) is a Time-Native Application Framework for the Python ecosystem. Build ordinary application logic with Python, then work with its recorded past, current state and hypothetical futures through a common Timeline.
 
-[Website](https://rtnq.dev) · [Documentation](https://rtnq.dev/docs/) · [Getting started](docs/guides/getting-started.md) · [Apache-2.0](LICENSE)
+[Website](https://rtnq.dev) · [Documentation](https://rtnq.dev/docs/) · [Getting started](https://github.com/rtnq-dev/rtnq/blob/main/docs/guides/getting-started.md) · [Apache-2.0](https://github.com/rtnq-dev/rtnq/blob/main/LICENSE)
 
-**Alpha candidate 0.1.0a1 — unreleased.** Experimental software for trusted local development using non-sensitive data. Python 3.12 or later; no third-party runtime Python dependencies. The final release is subject to owner approval and acceptance checks.
+**Experimental Alpha 0.1.0a1.** Experimental software for trusted local development using non-sensitive data. Python 3.12 or later; no third-party runtime Python dependencies.
 
 ## Why RTNQ?
 
@@ -23,10 +23,23 @@ RTNQ uses Python, not a replacement language. Temporal guarantees apply to manag
 
 ## Quick start
 
-With access to this checkout and Python 3.12+, create an isolated environment using [the installation guide](docs/guides/getting-started.md), then run:
+Use Python 3.12 or later and an isolated virtual environment. See [the installation guide](https://github.com/rtnq-dev/rtnq/blob/main/docs/guides/getting-started.md).
+
+Install the exact alpha version from PyPI when available:
+
+```sh
+python -m pip install rtnq==0.1.0a1
+```
+
+Alternatively, install from a local source checkout:
 
 ```sh
 python -m pip install -e .
+```
+
+Then create and run your first application:
+
+```sh
 rtnq --version
 rtnq new my_application
 cd my_application
@@ -34,7 +47,7 @@ rtnq check
 rtnq run
 ```
 
-The generated demo runs with fresh in-memory data. RTNQ is not yet published on PyPI.
+The generated demo runs with fresh in-memory data.
 
 ## One action, four ways to work with time
 
@@ -76,7 +89,7 @@ assert product.revenue == 240
 assert app.at(revision=2).get(Product, product.id).revenue == 200
 ```
 
-The example uses a fresh in-memory timeline, a state-only action and synthetic integer amounts. The correction actor is a label, not an authenticated identity. See the [tested full example](examples/first_temporal_application.py) and [four-mode walkthrough](docs/guides/first-temporal-application.md) for the exact supported contract.
+The example uses a fresh in-memory timeline, a state-only action and synthetic integer amounts. The correction actor is a label, not an authenticated identity. See the [tested full example](https://github.com/rtnq-dev/rtnq/blob/main/examples/first_temporal_application.py) and [four-mode walkthrough](https://github.com/rtnq-dev/rtnq/blob/main/docs/guides/first-temporal-application.md) for the exact supported contract.
 
 ## RTNQ Studio
 
@@ -86,28 +99,28 @@ Inside a generated project, run:
 rtnq studio
 ```
 
-Open http://127.0.0.1:8765 to inspect timeline history, models, actions and diagnostics. Replay, scenarios, corrections and scheduler operations require explicit opt-in; applying live changes requires separate authorization by configuration. See the [Studio guide](docs/guides/studio.md).
+Open http://127.0.0.1:8765 to inspect timeline history, models, actions and diagnostics. Replay, scenarios, corrections and scheduler operations require explicit opt-in; applying live changes requires separate authorization by configuration. See the [Studio guide](https://github.com/rtnq-dev/rtnq/blob/main/docs/guides/studio.md).
 
 Studio and the local development HTTP adapter must not be exposed to untrusted clients. Importing a project executes trusted Python code.
 
 ## Learn and explore
 
-- [Guides](docs/guides/README.md) and [first temporal application](docs/guides/first-temporal-application.md)
-- [Core specification](docs/specification/core-v0.1.md), [Timeline](docs/specification/state-timeline.md), [architecture](docs/architecture/overview.md)
-- [Runtime API](docs/specification/runtime-api-v0.1.md), [models](docs/specification/model-api-v0.1.md), [queries](docs/specification/query-api-v0.1.md), [validation](docs/specification/validation-api-v0.1.md)
-- [Replay](docs/specification/replay-api-v0.1.md), [scenarios](docs/specification/scenario-api-v0.1.md), [correction](docs/specification/correction-api-v0.1.md), [effects](docs/specification/effect-api-v0.1.md), [storage](docs/specification/storage-api-v0.1.md)
-- [Time Store demo](examples/time_store/README.md), [architecture decisions](docs/decisions/README.md), [roadmap](ROADMAP.md)
+- [Guides](https://github.com/rtnq-dev/rtnq/blob/main/docs/guides/README.md) and [first temporal application](https://github.com/rtnq-dev/rtnq/blob/main/docs/guides/first-temporal-application.md)
+- [Core specification](https://github.com/rtnq-dev/rtnq/blob/main/docs/specification/core-v0.1.md), [Timeline](https://github.com/rtnq-dev/rtnq/blob/main/docs/specification/state-timeline.md), [architecture](https://github.com/rtnq-dev/rtnq/blob/main/docs/architecture/overview.md)
+- [Runtime API](https://github.com/rtnq-dev/rtnq/blob/main/docs/specification/runtime-api-v0.1.md), [models](https://github.com/rtnq-dev/rtnq/blob/main/docs/specification/model-api-v0.1.md), [queries](https://github.com/rtnq-dev/rtnq/blob/main/docs/specification/query-api-v0.1.md), [validation](https://github.com/rtnq-dev/rtnq/blob/main/docs/specification/validation-api-v0.1.md)
+- [Replay](https://github.com/rtnq-dev/rtnq/blob/main/docs/specification/replay-api-v0.1.md), [scenarios](https://github.com/rtnq-dev/rtnq/blob/main/docs/specification/scenario-api-v0.1.md), [correction](https://github.com/rtnq-dev/rtnq/blob/main/docs/specification/correction-api-v0.1.md), [effects](https://github.com/rtnq-dev/rtnq/blob/main/docs/specification/effect-api-v0.1.md), [storage](https://github.com/rtnq-dev/rtnq/blob/main/docs/specification/storage-api-v0.1.md)
+- [Time Store demo](https://github.com/rtnq-dev/rtnq/blob/main/examples/time_store/README.md), [architecture decisions](https://github.com/rtnq-dev/rtnq/blob/main/docs/decisions/README.md), [roadmap](https://github.com/rtnq-dev/rtnq/blob/main/ROADMAP.md)
 
 ## Scope and limitations
 
-Alpha APIs may change. RTNQ does not provide an operating-system sandbox, authentication, arbitrary historical code archiving, full bitemporal semantics, distributed execution, tamper-proof journals or exactly-once external effects. Use trusted projects and non-sensitive data; see [Security](SECURITY.md). Experimental schema evolution and async effect APIs have narrower documented contracts.
+Alpha APIs may change. RTNQ does not provide an operating-system sandbox, authentication, arbitrary historical code archiving, full bitemporal semantics, distributed execution, tamper-proof journals or exactly-once external effects. Use trusted projects and non-sensitive data; see [Security](https://github.com/rtnq-dev/rtnq/blob/main/SECURITY.md). Experimental schema evolution and async effect APIs have narrower documented contracts.
 
 ## Development and community
 
-See [Contributing](CONTRIBUTING.md), [Code of conduct](CODE_OF_CONDUCT.md), [Governance](GOVERNANCE.md), [Changelog](CHANGELOG.md) and [Security](SECURITY.md).
+See [Contributing](https://github.com/rtnq-dev/rtnq/blob/main/CONTRIBUTING.md), [Code of conduct](https://github.com/rtnq-dev/rtnq/blob/main/CODE_OF_CONDUCT.md), [Governance](https://github.com/rtnq-dev/rtnq/blob/main/GOVERNANCE.md), [Changelog](https://github.com/rtnq-dev/rtnq/blob/main/CHANGELOG.md) and [Security](https://github.com/rtnq-dev/rtnq/blob/main/SECURITY.md).
 
 ## License
 
-RTNQ is licensed under the [Apache License 2.0](LICENSE). The name and project identity do not imply a grant of trademark rights.
+RTNQ is licensed under the [Apache License 2.0](https://github.com/rtnq-dev/rtnq/blob/main/LICENSE). The name and project identity do not imply a grant of trademark rights.
 
 RTNQ / Rethink · [rtnq.dev](https://rtnq.dev)

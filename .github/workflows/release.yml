@@ -1,0 +1,165 @@
+name: RTNQ Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: "Exact qualified commit SHA"
+        required: true
+        type: string
+      publish:
+        description: "Publish to production PyPI"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rtnq-release
+  cancel-in-progress: false
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  build:
+    name: Build and validate distributions
+    if: >-
+      github.repository == 'rtnq-dev/rtnq' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      wheel_sha: ${{ steps.hashes.outputs.wheel_sha }}
+      sdist_sha: ${{ steps.hashes.outputs.sdist_sha }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Verify exact release commit
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$EXPECTED_SHA" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test -z "$(git status --porcelain)"
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: |
+          python -m pip install build==1.3.0 setuptools==84.1.0 wheel==0.46.2
+          python -m pip check
+
+      - name: Build and validate
+        run: |
+          python tools/check_distribution.py --output-dir dist
+
+      - name: Record validated hashes
+        id: hashes
+        run: |
+          set -euo pipefail
+          test "$(find dist -maxdepth 1 -type f | wc -l)" -eq 2
+
+          wheel_sha=$(sha256sum dist/rtnq-0.1.0a1-py3-none-any.whl | cut -d ' ' -f 1)
+          sdist_sha=$(sha256sum dist/rtnq-0.1.0a1.tar.gz | cut -d ' ' -f 1)
+
+          printf 'wheel_sha=%s\n' "$wheel_sha" >> "$GITHUB_OUTPUT"
+          printf 'sdist_sha=%s\n' "$sdist_sha" >> "$GITHUB_OUTPUT"
+
+          sha256sum dist/*
+
+      - name: Preserve validated distributions
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: rtnq-distributions-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+
+  verify:
+    name: Verify transferred distributions
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Download validated distributions
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact_id }}
+          path: dist
+
+      - name: Verify package integrity
+        env:
+          WHEEL_SHA: ${{ needs.build.outputs.wheel_sha }}
+          SDIST_SHA: ${{ needs.build.outputs.sdist_sha }}
+        run: |
+          set -euo pipefail
+          test "$(find dist -maxdepth 1 -type f | wc -l)" -eq 2
+
+          printf '%s  %s\n' \
+            "$WHEEL_SHA" dist/rtnq-0.1.0a1-py3-none-any.whl \
+            "$SDIST_SHA" dist/rtnq-0.1.0a1.tar.gz \
+            | sha256sum --check --strict
+
+          echo "ARTIFACT VERIFICATION: PASS"
+
+  publish:
+    name: Publish to PyPI
+    needs: [build, verify]
+    if: >-
+      inputs.publish == true &&
+      github.repository == 'rtnq-dev/rtnq' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.private == false
+
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    environment:
+      name: pypi
+      url: https://pypi.org/project/rtnq/
+
+    permissions:
+      id-token: write
+
+    steps:
+      - name: Download validated distributions
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact_id }}
+          path: dist
+
+      - name: Verify package integrity
+        env:
+          WHEEL_SHA: ${{ needs.build.outputs.wheel_sha }}
+          SDIST_SHA: ${{ needs.build.outputs.sdist_sha }}
+        run: |
+          set -euo pipefail
+          test "$(find dist -maxdepth 1 -type f | wc -l)" -eq 2
+
+          printf '%s  %s\n' \
+            "$WHEEL_SHA" dist/rtnq-0.1.0a1-py3-none-any.whl \
+            "$SDIST_SHA" dist/rtnq-0.1.0a1.tar.gz \
+            | sha256sum --check --strict
+
+      - name: Publish using PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: dist/
+          attestations: true
