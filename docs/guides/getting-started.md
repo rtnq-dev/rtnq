@@ -1,7 +1,7 @@
 # Getting started with RTNQ
 
 RTNQ is an unreleased alpha candidate (0.1.0a1). It is not published to
-PyPI. Use Python 3.12 or later and repository access until public opening. Python 3.12 is the established baseline; prior candidates passed Linux and Windows compatibility checks on 3.12–3.14. The final release must be requalified.
+PyPI. The source code is publicly available on GitHub. Python 3.12 is the established baseline. Public CI qualification has covered Linux and Windows with Python 3.12, 3.13 and 3.14.
 
 ## Local development installation
 

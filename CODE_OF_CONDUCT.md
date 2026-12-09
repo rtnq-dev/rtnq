@@ -1,6 +1,6 @@
 # Code of conduct
 
-This community policy applies to all official RTNQ community spaces upon public opening.
+This community policy applies to all official RTNQ community spaces.
 
 RTNQ welcomes people with different backgrounds, skill levels and opinions. Everyone participating in project issues, pull requests, discussions and other official community spaces is expected to treat others with respect.
 

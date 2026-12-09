@@ -1,6 +1,6 @@
 # Getting started
 
-RTNQ 0.1.0a1 is an experimental alpha candidate for trusted local evaluation. Use Python 3.12 or later. Earlier runtime qualification covered Linux and Windows with Python 3.12, 3.13 and 3.14; the exact public source requires its own acceptance checks. RTNQ is not yet published to PyPI. The source installation below requires repository access until public opening. For reproducible evaluation, record the exact checked-out commit.
+RTNQ 0.1.0a1 is an experimental alpha candidate for trusted local evaluation. Public CI qualification has covered Linux and Windows with Python 3.12, 3.13 and 3.14. Python 3.12 is the teaching baseline. RTNQ is not yet published to PyPI, but its source code is publicly available on GitHub. For reproducible evaluation, record the exact checked-out commit.
 
 ## Install on Linux
 

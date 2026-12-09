@@ -7,9 +7,9 @@ Write models, business rules and versioned actions in ordinary Python; use
 the same supported action logic to execute a change, verify a past event,
 explore a hypothetical outcome or prepare a historical correction.
 
-> Alpha documentation preview. RTNQ is not yet available on PyPI.
-> The exact private runtime candidate passed core and wheel checks on Linux
-> and Windows with Python 3.12, 3.13 and 3.14. Public release approval is pending.
+> RTNQ Alpha documentation. The source code is publicly available on GitHub.
+> Public CI qualification has covered Linux and Windows with Python 3.12,
+> 3.13 and 3.14. The package is not yet available on PyPI.
 
 ## Why time-native?
 
