@@ -7,9 +7,9 @@ Write models, business rules and versioned actions in ordinary Python; use
 the same supported action logic to execute a change, verify a past event,
 explore a hypothetical outcome or prepare a historical correction.
 
-> RTNQ Alpha documentation. The source code is publicly available on GitHub.
-> Public CI qualification has covered Linux and Windows with Python 3.12,
-> 3.13 and 3.14. The package is not yet available on PyPI.
+> RTNQ 0.1.0a1 — first public experimental Alpha. Available on
+> [PyPI](https://pypi.org/project/rtnq/0.1.0a1/) and [GitHub](https://github.com/rtnq-dev/rtnq/releases/tag/v0.1.0a1).
+> Public CI qualification covered Linux and Windows with Python 3.12, 3.13 and 3.14.
 
 ## Why time-native?
 
@@ -29,7 +29,7 @@ to build its own temporal infrastructure.
 
 ## Learn RTNQ
 
-1. [Get started](getting-started.md) — install from a source checkout and run a project.
+1. [Get started](getting-started.md) — install from PyPI or a source checkout and run a project.
 2. [Your first time-native application](four-modes.md) — learn the four modes by building a small inventory example.
 3. [Programming model and boundaries](programming-model.md) — understand state, versions, transactions and external effects.
 4. [Why RTNQ?](why-rtnq.md) — understand design goals and trade-offs and how RTNQ differs from ordinary Python and event sourcing.
