@@ -5,6 +5,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from inspect import signature, isawaitable, iscoroutine, iscoroutinefunction
 import json
 import re
+from socket import SHUT_WR
+from time import monotonic
 from urllib.parse import unquote, parse_qs, urlsplit
 
 from .models import ModelInstance
@@ -14,6 +16,7 @@ from .timeline import ValidationError, _clone
 
 
 _MAX_BODY = 1024 * 1024
+_REJECT_DRAIN_TIMEOUT = 0.5
 _METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE")
 _SEGMENT_CHARS = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZ""abcdefghijklmnopqrstuvwxyz""0123456789._~-")
 _PARAM = re.compile(r"\{([A-Za-z][A-Za-z0-9_]*)\}\Z")
@@ -309,6 +312,30 @@ class WebAdapter:
             def _error(self, status, message):
                 code, payload = _encode(Response({"error": message}, status))
                 self._reply(code, payload)
+                self._finish_rejection()
+
+            def _finish_rejection(self):
+                # Deliver the response before discarding unread input.
+                # Never dispatch or parse rejected request bodies.
+                try:
+                    self.wfile.flush()
+                    self.connection.shutdown(SHUT_WR)
+                    deadline = monotonic() + _REJECT_DRAIN_TIMEOUT
+                    remaining = _MAX_BODY
+                    while remaining:
+                        timeout = deadline - monotonic()
+                        if timeout <= 0:
+                            break
+                        self.connection.settimeout(timeout)
+                        chunk = self.connection.recv(
+                            min(65536, remaining)
+                        )
+                        if not chunk:
+                            break
+                        remaining -= len(chunk)
+                except OSError:
+                    # A disconnected peer or expired drain is final.
+                    pass
 
             def _handle(self):
                 port = self.server.server_port

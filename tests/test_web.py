@@ -199,6 +199,62 @@ class WebTests(unittest.TestCase):
                 thread.join(5)
                 self.assertFalse(thread.is_alive())
 
+    def test_rejected_requests_with_unread_body(self):
+        revision = self.app.timeline.revision
+        with self.app.web.server(port=0) as server:
+            thread = Thread(
+                target=server.serve_forever, daemon=True
+            )
+            thread.start()
+            try:
+                cases = (
+                    (415, {
+                        "Content-Type":
+                            "application/x-www-form-urlencoded"
+                    }),
+                    (403, {
+                        "Origin": "https://evil.test",
+                        "Content-Type": "application/json"
+                    }),
+                    (400, {
+                        "Host": "evil.test",
+                        "Content-Type": "application/json"
+                    }),
+                )
+                for expected, headers in cases:
+                    with self.subTest(status=expected):
+                        conn = HTTPConnection(
+                            "127.0.0.1", server.server_port,
+                            timeout=5
+                        )
+                        try:
+                            conn.request(
+                                "POST", "/price",
+                                body=b"x" * (128 * 1024),
+                                headers=headers
+                            )
+                            response = conn.getresponse()
+                            self.assertEqual(
+                                response.status, expected
+                            )
+                            self.assertEqual(
+                                response.getheader("Connection"),
+                                "close"
+                            )
+                            self.assertIn(
+                                "error", json.loads(response.read())
+                            )
+                        finally:
+                            conn.close()
+                self.assertEqual(self.p.price, 100)
+                self.assertEqual(
+                    self.app.timeline.revision, revision
+                )
+            finally:
+                server.shutdown()
+                thread.join(5)
+                self.assertFalse(thread.is_alive())
+
     def test_bad_port(self):
         for value in (-1, 65536, True, "8000"):
             with self.assertRaises(ValidationError):
