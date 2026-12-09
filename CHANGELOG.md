@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.0a1 — Alpha (unreleased)
+## 0.1.0a1 — Alpha (2026-12-09)
+
+First public experimental Alpha, published via [PyPI](https://pypi.org/project/rtnq/0.1.0a1/) with [GitHub release v0.1.0a1](https://github.com/rtnq-dev/rtnq/releases/tag/v0.1.0a1).
 
 ### Highlights
 
@@ -11,20 +13,20 @@
 - Compact action helpers and measured runtime optimizations within the tested candidate scope. No universal performance or productivity claim.
 - Experimental schema evolution and async effect support under their documented restrictions.
 
-### Fixes pending final qualification
+### Fixes
 
 - Allow exact matching of a declared stored field named self in Query.match and ActionContext.require_one, without changing managed equality or persistence formats.
 
 ### Release preparation and experimental work
 
 
-- Prepare the first alpha package for trusted local development and evaluation; public distribution is deferred until the website, user documentation and owner-controlled release gates are ready.
+- Publish the first alpha package for trusted local development and evaluation after qualification and explicit owner approval.
 - Add restricted experimental format-2 schema evolution and migration inspection, and native asynchronous effect dispatch with explicit receipt evidence and conservative uncertainty handling.
 - Reject overlapping ordinary and secret environment variable bindings.
-- Add Windows/Linux validation, Python compatibility checks, distribution inspection and dependency auditing in private development. Prepare a hosted-only public CI workflow. The exact alpha candidate must pass these gates before publication.
+- Add Windows/Linux validation, Python compatibility checks, distribution inspection and dependency auditing in private development. Add a hosted-only public CI workflow and validated wheel and source distribution publishing through PyPI Trusted Publishing.
 - Keep the existing synchronous deterministic format-1 programming model; no production, distributed execution, or remote exactly-once guarantee.
 
-## Development foundation (included in the candidate)
+## Development foundation (included in 0.1.0a1)
 
 - Document the approved Time-Native direction and Python-like type inference.
 - Propose State and Timeline Engine semantics, effect boundaries and scenario commit behavior.
@@ -99,4 +101,4 @@
 
 - Improve Diagnostics Studio with correlated operation summaries, filters, duration/error context, paginated events and safe live-state links.
 
-No publicly released framework, archived code or formula versions, persistent scenarios, exactly-once external delivery or full bitemporal corrections yet.
+No archived code or formula versions, persistent scenarios, exactly-once external delivery or full bitemporal corrections yet.
