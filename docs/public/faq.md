@@ -72,9 +72,14 @@ not established by these checks.
 
 ## Can I install RTNQ from PyPI?
 
-Not yet. The package has not been published. Use the
-source checkout instructions in [Getting started](getting-started.md).
-Public distribution requires explicit project-owner approval.
+Yes. The first experimental Alpha is available on [PyPI](https://pypi.org/project/rtnq/0.1.0a1/).
+Use an isolated Python 3.12+ environment and install the exact version:
+
+```sh
+python -m pip install rtnq==0.1.0a1
+```
+
+See [Getting started](getting-started.md) for platform-specific instructions.
 
 ## Can I use RTNQ commercially?
 
