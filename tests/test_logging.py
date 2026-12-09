@@ -131,6 +131,11 @@ class LoggingTests(unittest.TestCase):
                                 changes={"price": 110}, reason="private reason", actor="operator")
         plan.commit()
         messages = self.events("message")
+        self.assertTrue(all(
+            r["fields"]["api_token"] == "[REDACTED]"
+            for r in messages
+        ))
+        self.assertNotIn("private-token", self.app.log.to_json())
         self.assertEqual([r["mode"] for r in messages],
                          ["LIVE", "REPLAY", "SIMULATE", "REPLAY", "CORRECT"])
         self.assertNotEqual(messages[0]["timeline_id"], messages[1]["timeline_id"])

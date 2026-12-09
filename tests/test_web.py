@@ -92,6 +92,25 @@ class WebTests(unittest.TestCase):
                      "/products/..", "/query?a=%FF", "/products#frag"):
             self.assertEqual(self.dispatch("GET", path)[0], 400, path)
 
+    def test_path_segment_validation(self):
+        self.app.get("/segment/{value}")(
+            lambda request: request.params["value"]
+        )
+        for value in ("abcXYZ019._~-", "a" * 4087):
+            self.assertEqual(
+                self.dispatch("GET", "/segment/" + value)[:2],
+                (200, value)
+            )
+        self.assertEqual(
+            self.dispatch("GET", "/segment/%41")[1], "A"
+        )
+        for value in ("", ".", "..", "%2F", "%00",
+                      "%C3%A9", "abc!", "a" * 4088):
+            self.assertEqual(
+                self.dispatch("GET", "/segment/" + value)[0],
+                400
+            )
+
     def test_route_registration(self):
         for path in ("/products/{other}", "/products/fixed"):
             with self.assertRaises(ValidationError):
