@@ -15,7 +15,7 @@ from .timeline import ValidationError, _clone
 
 _MAX_BODY = 1024 * 1024
 _METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE")
-_SEGMENT = re.compile(r"[A-Za-z0-9._~-]+\Z")
+_SEGMENT_CHARS = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZ""abcdefghijklmnopqrstuvwxyz""0123456789._~-")
 _PARAM = re.compile(r"\{([A-Za-z][A-Za-z0-9_]*)\}\Z")
 
 
@@ -64,7 +64,7 @@ def _parts(path, *, template=False):
             parts = [unquote(p, errors="strict") for p in parts]
         except UnicodeError:
             raise ValidationError("Invalid path encoding") from None
-    if any(p in (".", "..") or not (_SEGMENT.fullmatch(p) or
+    if any(p in (".", "..") or not ((p and all(c in _SEGMENT_CHARS for c in p)) or
            (template and _PARAM.fullmatch(p))) for p in parts):
         raise ValidationError("Invalid path segment")
     return tuple(parts)

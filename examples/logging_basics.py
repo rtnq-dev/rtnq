@@ -25,7 +25,13 @@ def main():
     plan.commit()
     messages = [r for r in app.log.records() if r["event"] == "message"]
     print("LOG MODES:", ", ".join(r["mode"] for r in messages))
-    print("TOKEN MASKED:", messages[0]["fields"]["api_token"])
+    if not messages or any(
+        r["fields"]["api_token"] != "[REDACTED]" for r in messages
+    ):
+        raise RuntimeError("Token redaction failed")
+    if "demo-secret" in app.log.to_json():
+        raise RuntimeError("Sensitive data exported")
+    print("TOKEN MASKED:", "[REDACTED]")
     print("LIVE REVISION:", app.timeline.revision)
     print("SECRET EXPORTED:", "demo-secret" in app.log.to_json())
     assert app.timeline.revision == 3
