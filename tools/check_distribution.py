@@ -102,7 +102,18 @@ def inspect_sdist(sdist, source_files, version, source):
 
 
 def main():
+    import argparse
+    import shutil
     from ast import literal_eval
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path,
+                        help="Preserve fully validated distributions")
+    args = parser.parse_args()
+    output = args.output_dir.resolve() if args.output_dir else None
+    if output is not None and output.exists():
+        raise SystemExit("Output directory already exists")
+
     version = literal_eval((ROOT / "src/rtnq/_version.py").read_text().split("__version__ = ", 1)[1].strip())
     commit = run("git", "rev-parse", "HEAD", capture=True).stdout.strip()
     print("Framework commit:", commit, flush=True)
@@ -136,6 +147,13 @@ def main():
             print(f"SHA256 {sha256(artifact.read_bytes()).hexdigest()} {artifact.stat().st_size} bytes {artifact.relative_to(work)}", flush=True)
         for artifact in (wheel, other):
             run(sys.executable, ROOT / "tools/smoke_package.py", "--wheel", artifact)
+        if output is not None:
+            output.mkdir(parents=True, exist_ok=False)
+            for artifact in (wheel, sdist):
+                destination = output / artifact.name
+                shutil.copyfile(artifact, destination)
+                assert destination.read_bytes() == artifact.read_bytes()
+                print(f"VALIDATED ARTIFACT: {destination}", flush=True)
         print("DISTRIBUTION VALIDATION: PASS (no publication)", flush=True)
 
 
