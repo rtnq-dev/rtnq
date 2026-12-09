@@ -65,11 +65,10 @@ See [Studio](studio.md).
 
 ## Which Python versions are tested?
 
-The optimized private candidate passed core and installed-package
+Public CI qualification has covered core and installed-package
 checks on Linux and Windows for Python 3.12, 3.13 and 3.14. Python
 3.12 remains the teaching baseline. Other systems and versions are
-not established by these checks. The public release support statement
-will be finalized before publication.
+not established by these checks.
 
 ## Can I install RTNQ from PyPI?
 
@@ -81,7 +80,7 @@ Public distribution requires explicit project-owner approval.
 
 The source is licensed under Apache License 2.0, subject to its terms.
 The experimental alpha is intended for trusted local evaluation. Licensing does not establish production
-readiness, support commitments or public repository access.
+readiness or support commitments.
 
 ## Is RTNQ suitable for production?
 

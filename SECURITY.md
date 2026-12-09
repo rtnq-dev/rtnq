@@ -4,7 +4,7 @@ RTNQ 0.1.0a1 is an unreleased experimental alpha candidate, not a production rel
 
 ## Vulnerability reporting
 
-Report suspected vulnerabilities privately to security@rtnq.dev. Do not post credentials, private data or exploitable details in public issues. GitHub private vulnerability reporting may be offered as an additional channel once enabled and verified on the official public repository. No response-time commitment is established.
+Report suspected vulnerabilities privately to security@rtnq.dev. Do not post credentials, private data or exploitable details in public issues. [GitHub private vulnerability reporting](https://github.com/rtnq-dev/rtnq/security/advisories/new) is also available through the official repository. No response-time commitment is established.
 
 ## Threat model and trust boundaries
 
