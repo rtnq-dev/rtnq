@@ -1,35 +1,51 @@
 # Getting started with RTNQ
 
-RTNQ is an unreleased alpha candidate (0.1.0a1). It is not published to
-PyPI. The source code is publicly available on GitHub. Python 3.12 is the established baseline. Public CI qualification has covered Linux and Windows with Python 3.12, 3.13 and 3.14.
+RTNQ 0.1.0a1 is a publicly released experimental alpha for trusted local development. Python 3.12 is the established baseline. Public CI qualification covered Linux and Windows with Python 3.12, 3.13 and 3.14. Install from [PyPI](https://pypi.org/project/rtnq/0.1.0a1/) in a dedicated workspace, or use the exact release source for evaluation.
 
-## Local development installation
+## Install on Linux
 
-Clone the repository (or pull updates if you already cloned it).
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install rtnq==0.1.0a1
+rtnq --version
+```
+
+## Install on Windows
+
+In PowerShell, from a new workspace:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install rtnq==0.1.0a1
+rtnq --version
+```
+
+If activation is blocked by policy, invoke `.\.venv\Scripts\python.exe` and
+`.\.venv\Scripts\rtnq.exe` directly; do not change machine-wide policy just
+for this environment.
+
+The expected version is `RTNQ 0.1.0a1`. The runtime has no third-party Python
+dependencies.
+
+## Alternative: install from source
+
+Clone the public repository and select the exact release tag for reproducible evaluation:
 
 ```sh
 git clone https://github.com/rtnq-dev/rtnq.git
 cd rtnq
+git checkout v0.1.0a1
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
 rtnq --version
 ```
 
-On Windows PowerShell, use these environment commands instead:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e .
-rtnq --version
-```
-
-If activation is blocked by PowerShell policy, invoke
-`.\.venv\Scripts\python.exe -m pip install -e .` and
-`.\.venv\Scripts\rtnq.exe --version` directly.
-The runtime has no third-party dependencies. The build uses setuptools and
-wheel, which pip may download into its isolated build environment.
+On Windows use the environment creation and activation commands above instead,
+then run `python -m pip install -e .` from the checkout. Building from source
+may download build tools. Use only trusted source and an isolated environment.
 
 ## Create and run an application
 

@@ -25,7 +25,7 @@ RTNQ uses Python, not a replacement language. Temporal guarantees apply to manag
 
 Use Python 3.12 or later and an isolated virtual environment. See [the installation guide](https://github.com/rtnq-dev/rtnq/blob/main/docs/guides/getting-started.md).
 
-Install the exact alpha version from PyPI when available:
+Install the exact alpha version from [PyPI](https://pypi.org/project/rtnq/0.1.0a1/):
 
 ```sh
 python -m pip install rtnq==0.1.0a1

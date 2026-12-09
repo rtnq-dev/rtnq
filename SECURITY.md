@@ -1,6 +1,6 @@
 # Security policy
 
-RTNQ 0.1.0a1 is an unreleased experimental alpha candidate, not a production release. Its initial alpha boundary is trusted local development and evaluation using synthetic or non-sensitive data. Do not use it for safety-critical workloads or irreversible production operations.
+RTNQ 0.1.0a1 is a publicly released experimental alpha, not a production-ready release. Its initial alpha boundary is trusted local development and evaluation using synthetic or non-sensitive data. Do not use it for safety-critical workloads or irreversible production operations.
 
 ## Vulnerability reporting
 
